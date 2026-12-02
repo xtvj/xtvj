@@ -4,7 +4,7 @@
 
 记录生活，探索技术，分享所学。
 
-[🏠 个人博客](https://xtvj.github.io/) · [📚 全部文章](https://xtvj.github.io/posts/) · [💻 GitHub](https://github.com/xtvj)
+[🏠 个人博客](https://xtvj.github.io/) 
 
 </div>
 
