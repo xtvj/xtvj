@@ -5,6 +5,12 @@ on:
     - cron: "0 3 * * *"
   workflow_dispatch:
 
+# Share this group across both workflows that push to the same branch.
+concurrency:
+  group: profile-updates-${{ github.ref }}
+  cancel-in-progress: false
+  queue: max
+
 permissions:
   contents: write
 
@@ -15,6 +21,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          # Resolve the latest branch tip after waiting for the concurrency lock.
+          ref: ${{ github.ref_name }}
 
       - name: Generate GitHub stats card
         uses: stats-organization/github-readme-stats-action@v2
